@@ -129,6 +129,10 @@ This takes an array of `string`s and a `string` and returns a `string`. Elements
 
 This takes a `string` and turns the alphabet characters A-Z to their lower case value a-z, resutling in the modified version of the input `string`.
 
+### Product
+
+THis takes a `string` and an `int` and returns an double array `string`. This is by taking the characters of the `string` and going through the permutations of them with size `int`. This is the same as Python's itertools `product()`.
+
 ### Replace
 
 This takes an input text `string`, a pattern `string` and a result `string`. It will search through the text for the occurances of the pattern and then replace those patterns with the result. The resulting output is the modified text `string`.
@@ -341,6 +345,13 @@ result := GetIndexOf(str2, "aa")
 ```
 result := Lower("Hello World")
 // result is "hello world"
+```
+```
+str := "AB"
+size := 3
+
+result := Product(str, size)
+// result is [][]string{{"A", "A", "A"}, {"A", "A", "B"}, {"A", "B", "A"}, {"A", "B", "B"}, {"B", "A", "A"}, {"B", "A", "B"}, {"B", "B", "A"}, {"B", "B", "B"}}
 ```
 ```
 str1 := "Hello World"
