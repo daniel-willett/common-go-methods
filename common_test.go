@@ -273,7 +273,7 @@ func TestInsert(t *testing.T){
                 t.Run(tt.name, func(t *testing.T){
                         result := Insert(tt.inputArr, tt.inputPos, tt.inputVal)
 			if !reflect.DeepEqual(result, tt.expected){
-                                t.Errorf("Split(%v, %v, %v) = %v; want %v", tt.inputArr, tt.inputPos, tt.inputVal, result, tt.expected)
+                                t.Errorf("Insert(%v, %v, %v) = %v; want %v", tt.inputArr, tt.inputPos, tt.inputVal, result, tt.expected)
                         }
                 })
         }
@@ -662,6 +662,30 @@ func TestPop(t *testing.T){
 			if !reflect.DeepEqual(resultArr, tt.expectedArr) || resultVal!=tt.expectedVal{
                                 t.Errorf("Pop(%v, %v) = %v, %v; want %v, %v", 
 				tt.arr, tt.pos, resultArr, resultVal, tt.expectedArr, tt.expectedVal)
+                        }
+                })
+        }
+}
+
+func TestProduct(t *testing.T){
+	tests := []struct{
+                name            string
+                text	        string
+                repeat	        int
+                expected        [][]string
+        }{
+                //Normal cases
+                {"Standard", "AB", 2, [][]string{{"A","A"},{"A","B"},{"B","A"},{"B","B"}}},
+		{"Base Case", "ABCD", 1, [][]string{{"A"},{"B"},{"C"},{"D"}}},
+		{"Invalid", "ABCD", -10, [][]string{}},
+		{"Complex", "ABC", 4, [][]string{{"A", "A", "A", "A"},{"A", "A", "A", "B"},{"A", "A", "A", "C"},{"A", "A", "B", "A"},{"A", "A", "B", "B"},{"A", "A", "B", "C"},{"A", "A", "C", "A"},{"A", "A", "C", "B"},{"A", "A", "C", "C"},{"A", "B", "A", "A"},{"A", "B", "A", "B"},{"A", "B", "A", "C"},{"A", "B", "B", "A"},{"A", "B", "B", "B"},{"A", "B", "B", "C"},{"A", "B", "C", "A"},{"A", "B", "C", "B"},{"A", "B", "C", "C"},{"A", "C", "A", "A"},{"A", "C", "A", "B"},{"A", "C", "A", "C"},{"A", "C", "B", "A"},{"A", "C", "B", "B"},{"A", "C", "B", "C"},{"A", "C", "C", "A"},{"A", "C", "C", "B"},{"A", "C", "C", "C"},{"B", "A", "A", "A"},{"B", "A", "A", "B"},{"B", "A", "A", "C"},{"B", "A", "B", "A"},{"B", "A", "B", "B"},{"B", "A", "B", "C"},{"B", "A", "C", "A"},{"B", "A", "C", "B"},{"B", "A", "C", "C"},{"B", "B", "A", "A"},{"B", "B", "A", "B"},{"B", "B", "A", "C"},{"B", "B", "B", "A"},{"B", "B", "B", "B"},{"B", "B", "B", "C"},{"B", "B", "C", "A"},{"B", "B", "C", "B"},{"B", "B", "C", "C"},{"B", "C", "A", "A"},{"B", "C", "A", "B"},{"B", "C", "A", "C"},{"B", "C", "B", "A"},{"B", "C", "B", "B"},{"B", "C", "B", "C"},{"B", "C", "C", "A"},{"B", "C", "C", "B"},{"B", "C", "C", "C"},{"C", "A", "A", "A"},{"C", "A", "A", "B"},{"C", "A", "A", "C"},{"C", "A", "B", "A"},{"C", "A", "B", "B"},{"C", "A", "B", "C"},{"C", "A", "C", "A"},{"C", "A", "C", "B"},{"C", "A", "C", "C"},{"C", "B", "A", "A"},{"C", "B", "A", "B"},{"C", "B", "A", "C"},{"C", "B", "B", "A"},{"C", "B", "B", "B"},{"C", "B", "B", "C"},{"C", "B", "C", "A"},{"C", "B", "C", "B"},{"C", "B", "C", "C"},{"C", "C", "A", "A"},{"C", "C", "A", "B"},{"C", "C", "A", "C"},{"C", "C", "B", "A"},{"C", "C", "B", "B"},{"C", "C", "B", "C"},{"C", "C", "C", "A"},{"C", "C", "C", "B"},{"C", "C", "C", "C"}}},
+        }
+
+        for _, tt := range tests{
+                t.Run(tt.name, func(t *testing.T){
+                        result := Product(tt.text, tt.repeat)
+                        if !reflect.DeepEqual(result, tt.expected){
+                                t.Errorf("Product(%v, %v) = %v; want %v", tt.text, tt.repeat, result, tt.expected)
                         }
                 })
         }

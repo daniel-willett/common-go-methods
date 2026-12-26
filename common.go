@@ -588,6 +588,32 @@ func Pop[G Generic](arr []G, pos int) ([]G, G){
 	return result, value
 }
 
+func Product(text string, repeat int) [][]string{
+        result := [][]string{}
+	if repeat<1{
+		return result
+	}
+        if repeat==1{
+                for _, char := range text{
+                        temp := []string{string(char)}
+                        result = append(result, temp)
+                }
+                return result
+        }
+
+        layerBelow := Product(text, repeat-1)
+
+        for _, char := range text{
+                for _, val := range layerBelow{
+                        temp := append([]string{string(char)}, val...)
+                        result = append(result, temp)
+                }
+
+        }
+
+        return result
+}
+
 func QuickSort[N Number](arr []N) []N{
 	partition := func(arr []N, low int, high int) int{
 		pivot := arr[high]
